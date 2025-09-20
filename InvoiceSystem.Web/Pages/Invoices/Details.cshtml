@@ -1,0 +1,122 @@
+﻿@page "{id:int}"
+@model InvoiceSystem.Web.Pages.Invoices.DetailsModel
+@{
+    ViewData["Title"] = "Invoice Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>@Model.ErrorMessage
+                </div>
+            }
+            else if (Model.Invoice != null)
+            {
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-file-invoice me-2"></i>Invoice Details</h2>
+                    <div>
+                        <a href="/Invoices/Edit/@Model.Invoice.Id" class="btn btn-warning me-2">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </a>
+                        <a href="/Invoices" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>Invoice Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td class="fw-bold"><i class="fas fa-hashtag me-2"></i>Invoice Number:</td>
+                                        <td><span class="badge bg-info fs-6">@Model.Invoice.InvoiceNumber</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold"><i class="fas fa-calendar me-2"></i>Invoice Date:</td>
+                                        <td>@Model.Invoice.InvoiceDate.ToString("MMMM dd, yyyy")</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td class="fw-bold"><i class="fas fa-user me-2"></i>Customer Name:</td>
+                                        <td>@Model.Invoice.CustomerName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold"><i class="fas fa-envelope me-2"></i>Customer Email:</td>
+                                        <td>@(string.IsNullOrEmpty(Model.Invoice.CustomerEmail) ? "N/A" : Model.Invoice.CustomerEmail)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="fas fa-list me-2"></i>Invoice Items</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th style="width: 5%">#</th>
+                                        <th style="width: 45%"><i class="fas fa-tag me-1"></i>ProductName</th>
+                                        <th style="width: 15%" class="text-center"><i class="fas fa-sort-numeric-up me-1"></i>Quantity</th>
+                                        <th style="width: 15%" class="text-end"><i class="fas fa-dollar-sign me-1"></i>Unit Price</th>
+                                        <th style="width: 20%" class="text-end"><i class="fas fa-calculator me-1"></i>Total Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 0; i < Model.Invoice.Items.Count; i++)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@(i + 1)</td>
+                                            <td>@Model.Invoice.Items[i].ProductName</td>
+                                            <td class="text-center">
+                                                <span class="badge bg-secondary">@Model.Invoice.Items[i].Quantity</span>
+                                            </td>
+                                            <td class="text-end">$@Model.Invoice.Items[i].UnitPrice.ToString("N2")</td>
+                                            <td class="text-end fw-bold text-success">$@Model.Invoice.Items[i].TotalPrice.ToString("N2")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot class="table-dark">
+                                    <tr>
+                                        <td colspan="4" class="text-end fw-bold fs-5">
+                                            <i class="fas fa-calculator me-2"></i>Total Amount:
+                                        </td>
+                                        <td class="text-end fw-bold fs-4 text-success">
+                                            $@Model.Invoice.TotalAmount.ToString("N2")
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <a href="/Invoices/Edit/@Model.Invoice.Id" class="btn btn-warning btn-lg me-3">
+                            <i class="fas fa-edit me-2"></i>Edit Invoice
+                        </a>
+                        <a href="/Invoices" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Back to List
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
